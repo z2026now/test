@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaLux – Admin CMS</title>
+  <style>
+    :root {
+      --bg: #0c1622; --bg2: #111f30; --bg3: #162740;
+      --primary: #1a3c5e; --accent: #c9a84c; --accent2: #e8c96a;
+      --light: #e8edf2; --muted: #8a9ab0;
+      --radius: 10px; --radius-sm: 7px;
+      --sidebar-w: 240px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: -apple-system, 'Segoe UI', 'SF Pro Display', sans-serif; background: var(--bg); color: var(--light); }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w); background: var(--bg2);
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex; flex-direction: column;
+      z-index: 100; overflow-y: auto;
+    }
+    .sidebar-logo {
+      padding: 20px 18px 16px;
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .sidebar-logo span { color: var(--accent); }
+    .sidebar-nav { flex: 1; padding: 12px 0; }
+    .sidebar-nav a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 18px; font-size: 0.85rem; font-weight: 500;
+      color: var(--muted); transition: 0.2s; border-left: 3px solid transparent;
+    }
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      color: var(--light); background: rgba(255,255,255,0.05);
+      border-left-color: var(--accent);
+    }
+    .sidebar-actions { padding: 16px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 8px; }
+    .btn-save-all {
+      background: var(--accent); color: #0c1622;
+      padding: 10px 16px; border-radius: var(--radius-sm);
+      font-weight: 700; font-size: 0.85rem; text-align: center;
+    }
+    .btn-save-all:hover { background: var(--accent2); }
+    .btn-view {
+      display: block; text-align: center;
+      background: rgba(255,255,255,0.05); color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 9px 16px; border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+    .btn-view:hover { color: var(--light); }
+
+    /* Main */
+    .main { margin-left: var(--sidebar-w); padding: 32px 36px; min-height: 100vh; }
+
+    /* Spinner */
+    #spinner {
+      position: fixed; inset: 0; background: rgba(12,22,34,0.85);
+      z-index: 999; display: flex; align-items: center; justify-content: center;
+    }
+    .spinner-ring {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 4px solid rgba(201,168,76,0.2);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Section card */
+    .cms-section {
+      background: var(--bg2); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius); padding: 28px 28px 24px;
+      margin-bottom: 28px; scroll-margin-top: 24px;
+    }
+    .cms-section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .cms-section-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .btn-sec-save {
+      background: rgba(201,168,76,0.12); color: var(--accent);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 7px 16px; border-radius: var(--radius-sm);
+      font-size: 0.8rem; font-weight: 600; transition: 0.2s;
+    }
+    .btn-sec-save:hover { background: var(--accent); color: #0c1622; }
+
+    /* Form fields */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .form-grid.cols-1 { grid-template-columns: 1fr; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.73rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--bg3); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm); padding: 9px 12px; color: var(--light);
+      font-size: 0.88rem; outline: none; transition: 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .field select option { background: var(--bg2); }
+    .field textarea { resize: vertical; min-height: 70px; }
+
+    /* Image field */
+    .img-field { margin-bottom: 14px; }
+    .img-field label { display: block; font-size: 0.73rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .img-row { display: flex; gap: 8px; align-items: center; }
+    .img-row input[type=text] {
+      flex: 1; background: var(--bg3); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm); padding: 9px 12px; color: var(--light);
+      font-size: 0.85rem; outline: none; transition: 0.2s;
+    }
+    .img-row input[type=text]:focus { border-color: var(--accent); }
+    .btn-upload {
+      background: rgba(255,255,255,0.06); color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 9px 12px; border-radius: var(--radius-sm); font-size: 0.82rem;
+      transition: 0.2s; white-space: nowrap;
+    }
+    .btn-upload:hover { background: rgba(201,168,76,0.1); color: var(--accent); }
+    .img-preview {
+      width: 60px; height: 60px; object-fit: cover;
+      border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.1);
+      display: none;
+    }
+    .img-preview.show { display: block; }
+
+    /* Card array */
+    .card-array { display: flex; flex-direction: column; gap: 16px; }
+    .array-card {
+      background: var(--bg3); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-sm); padding: 16px 18px;
+    }
+    .array-card-header {
+      font-size: 0.8rem; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 28px; right: 28px;
+      padding: 12px 22px; border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 600; z-index: 9999;
+      transform: translateY(80px); opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast.ok { background: #276749; color: #c6f6d5; border: 1px solid #38a169; }
+    #toast.err { background: #742a2a; color: #feb2b2; border: 1px solid #e53e3e; }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 200px; }
+      .main { margin-left: 200px; padding: 20px 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid.cols-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Spinner -->
+<div id="spinner"><div class="spinner-ring"></div></div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-logo">💧 Aqua<span>Lux</span> CMS</div>
+  <nav class="sidebar-nav">
+    <a href="#sec-brand" data-sec="sec-brand">🏷️ Thương Hiệu</a>
+    <a href="#sec-hero" data-sec="sec-hero">🖼️ Hero Banner</a>
+    <a href="#sec-fp" data-sec="sec-fp">⭐ SP Nổi Bật</a>
+    <a href="#sec-features" data-sec="sec-features">✨ Tính Năng</a>
+    <a href="#sec-products" data-sec="sec-products">🛒 Sản Phẩm</a>
+    <a href="#sec-promo" data-sec="sec-promo">🔥 Khuyến Mãi</a>
+    <a href="#sec-testi" data-sec="sec-testi">💬 Đánh Giá</a>
+  </nav>
+  <div class="sidebar-actions">
+    <button class="btn-save-all" onclick="saveAll()">💾 Lưu Tất Cả</button>
+    <a href="/" target="_blank" class="btn-view">🌐 Xem Trang Chủ</a>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- BRAND -->
+  <div class="cms-section" id="sec-brand">
+    <div class="cms-section-header">
+      <div class="cms-section-title">🏷️ Thương Hiệu</div>
+      <button class="btn-sec-save" onclick="saveSection('brand')">💾 Lưu</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Tên Thương Hiệu</label><input id="b-logoText" type="text" placeholder="AquaLux"></div>
+      <div class="field"><label>Hotline 1</label><input id="b-phone" type="text" placeholder="090 123 4567"></div>
+      <div class="field"><label>Hotline 2</label><input id="b-phone2" type="text" placeholder="028 3999 8888"></div>
+      <div class="field"><label>Email</label><input id="b-email" type="email" placeholder="sales@aqualux.vn"></div>
+      <div class="field"><label>Giờ Làm Việc</label><input id="b-hours" type="text" placeholder="Thứ 2 – CN: 8:00 – 21:00"></div>
+    </div>
+    <div class="field"><label>Địa Chỉ</label><input id="b-address" type="text" placeholder="123 Điện Biên Phủ, Bình Thạnh, TP.HCM"></div>
+    <div class="field"><label>Mô Tả Footer</label><textarea id="b-footerDesc" rows="3"></textarea></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="cms-section" id="sec-hero">
+    <div class="cms-section-header">
+      <div class="cms-section-title">🖼️ Hero Banner</div>
+      <button class="btn-sec-save" onclick="saveSection('hero')">💾 Lưu</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Badge Text</label><input id="h-badge" type="text"></div>
+      <div class="field"><label>Tiêu Đề Dòng 1</label><input id="h-title1" type="text"></div>
+      <div class="field"><label>Tiêu Đề Dòng 2 (màu accent)</label><input id="h-title2" type="text"></div>
+    </div>
+    <div class="field"><label>Mô Tả Hero</label><textarea id="h-desc"></textarea></div>
+    <div class="img-field">
+      <label>Ảnh Nền (URL)</label>
+      <div class="img-row">
+        <input type="text" id="h-bgImage" placeholder="https://images.unsplash.com/...">
+        <button class="btn-upload" onclick="document.getElementById('upload-h-bg').click()">📁 Upload</button>
+        <input type="file" id="upload-h-bg" accept="image/*" style="display:none" onchange="uploadImg(this,'h-bgImage','prev-h-bg')">
+        <img id="prev-h-bg" class="img-preview" alt="preview">
+      </div>
+    </div>
+    <div class="form-grid cols-3">
+      <div class="field"><label>Stat 1 – Số</label><input id="h-stat1Num" type="text" placeholder="5.000+"></div>
+      <div class="field"><label>Stat 1 – Nhãn</label><input id="h-stat1Label" type="text"></div>
+      <div class="field"></div>
+      <div class="field"><label>Stat 2 – Số</label><input id="h-stat2Num" type="text" placeholder="15+"></div>
+      <div class="field"><label>Stat 2 – Nhãn</label><input id="h-stat2Label" type="text"></div>
+      <div class="field"></div>
+      <div class="field"><label>Stat 3 – Số</label><input id="h-stat3Num" type="text" placeholder="200+"></div>
+      <div class="field"><label>Stat 3 – Nhãn</label><input id="h-stat3Label" type="text"></div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCT -->
+  <div class="cms-section" id="sec-fp">
+    <div class="cms-section-header">
+      <div class="cms-section-title">⭐ Sản Phẩm Nổi Bật</div>
+      <button class="btn-sec-save" onclick="saveSection('featuredProduct')">💾 Lưu</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Tên Sản Phẩm</label><input id="fp-name" type="text"></div>
+      <div class="field"><label>Giá Hiện Tại</label><input id="fp-price" type="text" placeholder="4.800.000₫"></div>
+      <div class="field"><label>Giá Gốc</label><input id="fp-oldPrice" type="text" placeholder="6.200.000₫"></div>
+      <div class="field"><label>% Giảm</label><input id="fp-discount" type="text" placeholder="-22%"></div>
+    </div>
+    <div class="field"><label>Mô Tả Ngắn</label><textarea id="fp-desc" rows="2"></textarea></div>
+    <div class="img-field">
+      <label>Ảnh Sản Phẩm</label>
+      <div class="img-row">
+        <input type="text" id="fp-image" placeholder="https://...">
+        <button class="btn-upload" onclick="document.getElementById('upload-fp').click()">📁 Upload</button>
+        <input type="file" id="upload-fp" accept="image/*" style="display:none" onchange="uploadImg(this,'fp-image','prev-fp')">
+        <img id="prev-fp" class="img-preview" alt="preview">
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="cms-section" id="sec-features">
+    <div class="cms-section-header">
+      <div class="cms-section-title">✨ Tính Năng (4 thẻ)</div>
+      <button class="btn-sec-save" onclick="saveSection('features')">💾 Lưu</button>
+    </div>
+    <div class="card-array" id="features-editor"></div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="cms-section" id="sec-products">
+    <div class="cms-section-header">
+      <div class="cms-section-title">🛒 Sản Phẩm (6 items)</div>
+      <button class="btn-sec-save" onclick="saveSection('products')">💾 Lưu</button>
+    </div>
+    <div class="card-array" id="products-editor"></div>
+  </div>
+
+  <!-- PROMO -->
+  <div class="cms-section" id="sec-promo">
+    <div class="cms-section-header">
+      <div class="cms-section-title">🔥 Khuyến Mãi</div>
+      <button class="btn-sec-save" onclick="saveSection('promo')">💾 Lưu</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Tiêu Đề ("Giảm Đến")</label><input id="pr-title" type="text"></div>
+      <div class="field"><label>% Giảm (hiển thị lớn)</label><input id="pr-discount" type="text" placeholder="35%"></div>
+    </div>
+    <div class="field"><label>Hậu Tố Tiêu Đề</label><input id="pr-titleSuffix" type="text"></div>
+    <div class="field"><label>Ghi Chú</label><input id="pr-note" type="text"></div>
+    <div class="field"><label>Ngày Kết Thúc (Countdown)</label><input id="pr-endDate" type="datetime-local"></div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="cms-section" id="sec-testi">
+    <div class="cms-section-header">
+      <div class="cms-section-title">💬 Đánh Giá (3 items)</div>
+      <button class="btn-sec-save" onclick="saveSection('testimonials')">💾 Lưu</button>
+    </div>
+    <div class="card-array" id="testi-editor"></div>
+  </div>
+
+</main>
+
+<script>
+let CONTENT = {};
+
+// ──────────────────────────────────────────
+// Init
+// ──────────────────────────────────────────
+function init() {
+  fetch('/content.json?_=' + Date.now())
+    .then(r => r.json())
+    .then(data => { CONTENT = data; populateAll(); document.getElementById('spinner').style.display = 'none'; })
+    .catch(() => { document.getElementById('spinner').style.display = 'none'; toast('Không tải được content.json', 'err'); });
+}
+
+// ──────────────────────────────────────────
+// Populate
+// ──────────────────────────────────────────
+function populateAll() {
+  const d = CONTENT;
+  if (d.brand) {
+    setValue('b-logoText', d.brand.logoText);
+    setValue('b-phone', d.brand.phone);
+    setValue('b-phone2', d.brand.phone2);
+    setValue('b-email', d.brand.email);
+    setValue('b-address', d.brand.address);
+    setValue('b-hours', d.brand.hours);
+    setValue('b-footerDesc', d.brand.footerDesc);
+  }
+  if (d.hero) {
+    setValue('h-badge', d.hero.badge);
+    setValue('h-title1', d.hero.title1);
+    setValue('h-title2', d.hero.title2);
+    setValue('h-desc', d.hero.desc);
+    setValue('h-bgImage', d.hero.bgImage);
+    previewImg('h-bgImage', 'prev-h-bg');
+    setValue('h-stat1Num', d.hero.stat1Num); setValue('h-stat1Label', d.hero.stat1Label);
+    setValue('h-stat2Num', d.hero.stat2Num); setValue('h-stat2Label', d.hero.stat2Label);
+    setValue('h-stat3Num', d.hero.stat3Num); setValue('h-stat3Label', d.hero.stat3Label);
+  }
+  if (d.featuredProduct) {
+    const fp = d.featuredProduct;
+    setValue('fp-name', fp.name); setValue('fp-desc', fp.desc);
+    setValue('fp-price', fp.price); setValue('fp-oldPrice', fp.oldPrice);
+    setValue('fp-discount', fp.discount); setValue('fp-image', fp.image);
+    previewImg('fp-image', 'prev-fp');
+  }
+  if (d.features) renderFeatures(d.features);
+  if (d.products) renderProducts(d.products);
+  if (d.promo) {
+    setValue('pr-title', d.promo.title); setValue('pr-discount', d.promo.discount);
+    setValue('pr-titleSuffix', d.promo.titleSuffix); setValue('pr-note', d.promo.note);
+    if (d.promo.endDate) setValue('pr-endDate', d.promo.endDate.slice(0, 16));
+  }
+  if (d.testimonials) renderTestimonials(d.testimonials);
+}
+
+function setValue(id, val) { const el = document.getElementById(id); if (el && val !== undefined && val !== null) el.value = val; }
+
+// ──────────────────────────────────────────
+// Render dynamic editors
+// ──────────────────────────────────────────
+function renderFeatures(arr) {
+  const container = document.getElementById('features-editor');
+  container.innerHTML = '';
+  arr.forEach((f, i) => {
+    const div = document.createElement('div');
+    div.className = 'array-card';
+    div.innerHTML = `
+      <div class="array-card-header">✨ Tính Năng ${i + 1}</div>
+      <div class="form-grid cols-3">
+        <div class="field"><label>Icon (emoji)</label><input id="feat-${i}-icon" type="text" value="${esc(f.icon)}"></div>
+        <div class="field"><label>Tiêu Đề</label><input id="feat-${i}-title" type="text" value="${esc(f.title)}"></div>
+        <div class="field"><label>Mô Tả</label><input id="feat-${i}-desc" type="text" value="${esc(f.desc)}"></div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function renderProducts(arr) {
+  const container = document.getElementById('products-editor');
+  container.innerHTML = '';
+  arr.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'array-card';
+    div.innerHTML = `
+      <div class="array-card-header">🛒 Sản Phẩm ${i + 1}</div>
+      <div class="form-grid">
+        <div class="field"><label>Tên Sản Phẩm</label><input id="prod-${i}-name" type="text" value="${esc(p.name)}"></div>
+        <div class="field"><label>Danh Mục (cat)</label>
+          <select id="prod-${i}-cat">
+            <option value="wood" ${p.cat==='wood'?'selected':''}>Tủ Gỗ</option>
+            <option value="acrylic" ${p.cat==='acrylic'?'selected':''}>Tủ Acrylic</option>
+            <option value="pvc" ${p.cat==='pvc'?'selected':''}>Tủ PVC</option>
+          </select>
+        </div>
+        <div class="field"><label>Nhãn Danh Mục</label><input id="prod-${i}-catLabel" type="text" value="${esc(p.catLabel)}"></div>
+        <div class="field"><label>Badge Text</label><input id="prod-${i}-badge" type="text" value="${esc(p.badge)}"></div>
+        <div class="field"><label>Badge Class</label>
+          <select id="prod-${i}-badgeClass">
+            <option value="" ${!p.badgeClass?'selected':''}>Không có</option>
+            <option value="badge-hot" ${p.badgeClass==='badge-hot'?'selected':''}>badge-hot (đỏ)</option>
+            <option value="badge-new" ${p.badgeClass==='badge-new'?'selected':''}>badge-new (xanh)</option>
+            <option value="badge-sale" ${p.badgeClass==='badge-sale'?'selected':''}>badge-sale (vàng)</option>
+          </select>
+        </div>
+        <div class="field"><label>Giá Hiện Tại</label><input id="prod-${i}-price" type="text" value="${esc(p.price)}"></div>
+        <div class="field"><label>Giá Gốc</label><input id="prod-${i}-oldPrice" type="text" value="${esc(p.oldPrice)}"></div>
+      </div>
+      <div class="field"><label>Thông Số (ngăn cách ·)</label><input id="prod-${i}-specs" type="text" value="${esc(p.specs)}"></div>
+      <div class="img-field">
+        <label>Ảnh Sản Phẩm</label>
+        <div class="img-row">
+          <input type="text" id="prod-${i}-image" value="${esc(p.image)}" placeholder="https://...">
+          <button class="btn-upload" onclick="document.getElementById('upl-prod-${i}').click()">📁 Upload</button>
+          <input type="file" id="upl-prod-${i}" accept="image/*" style="display:none"
+            onchange="uploadImg(this,'prod-${i}-image','prev-prod-${i}')">
+          <img id="prev-prod-${i}" class="img-preview ${p.image ? 'show' : ''}" src="${esc(p.image)}" alt="preview">
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function renderTestimonials(arr) {
+  const container = document.getElementById('testi-editor');
+  container.innerHTML = '';
+  arr.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'array-card';
+    div.innerHTML = `
+      <div class="array-card-header">💬 Đánh Giá ${i + 1}</div>
+      <div class="form-grid">
+        <div class="field"><label>Tên</label><input id="testi-${i}-name" type="text" value="${esc(t.name)}"></div>
+        <div class="field"><label>Vai Trò / Địa Chỉ</label><input id="testi-${i}-role" type="text" value="${esc(t.role)}"></div>
+      </div>
+      <div class="field"><label>Nội Dung Đánh Giá</label><textarea id="testi-${i}-text">${esc(t.text)}</textarea></div>
+      <div class="img-field">
+        <label>Avatar</label>
+        <div class="img-row">
+          <input type="text" id="testi-${i}-avatar" value="${esc(t.avatar)}" placeholder="https://i.pravatar.cc/100?img=1">
+          <button class="btn-upload" onclick="document.getElementById('upl-testi-${i}').click()">📁 Upload</button>
+          <input type="file" id="upl-testi-${i}" accept="image/*" style="display:none"
+            onchange="uploadImg(this,'testi-${i}-avatar','prev-testi-${i}')">
+          <img id="prev-testi-${i}" class="img-preview ${t.avatar ? 'show' : ''}" src="${esc(t.avatar)}" alt="preview">
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+// ──────────────────────────────────────────
+// Collect sections
+// ──────────────────────────────────────────
+function collectSection(sec) {
+  const g = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  if (sec === 'brand') return {
+    logoText: g('b-logoText'), phone: g('b-phone'), phone2: g('b-phone2'),
+    email: g('b-email'), address: g('b-address'), hours: g('b-hours'), footerDesc: g('b-footerDesc')
+  };
+  if (sec === 'hero') return {
+    badge: g('h-badge'), title1: g('h-title1'), title2: g('h-title2'), desc: g('h-desc'), bgImage: g('h-bgImage'),
+    stat1Num: g('h-stat1Num'), stat1Label: g('h-stat1Label'),
+    stat2Num: g('h-stat2Num'), stat2Label: g('h-stat2Label'),
+    stat3Num: g('h-stat3Num'), stat3Label: g('h-stat3Label')
+  };
+  if (sec === 'featuredProduct') return {
+    name: g('fp-name'), desc: g('fp-desc'), price: g('fp-price'), oldPrice: g('fp-oldPrice'),
+    discount: g('fp-discount'), image: g('fp-image')
+  };
+  if (sec === 'features') {
+    const arr = [];
+    let i = 0;
+    while (document.getElementById('feat-' + i + '-icon') !== null) {
+      arr.push({ icon: g('feat-'+i+'-icon'), title: g('feat-'+i+'-title'), desc: g('feat-'+i+'-desc') }); i++;
+    }
+    return arr;
+  }
+  if (sec === 'products') {
+    const arr = [];
+    let i = 0;
+    while (document.getElementById('prod-' + i + '-name') !== null) {
+      arr.push({
+        id: (CONTENT.products && CONTENT.products[i]) ? CONTENT.products[i].id : 'p' + (i+1),
+        cat: g('prod-'+i+'-cat'), catLabel: g('prod-'+i+'-catLabel'),
+        name: g('prod-'+i+'-name'), badge: g('prod-'+i+'-badge'), badgeClass: g('prod-'+i+'-badgeClass'),
+        specs: g('prod-'+i+'-specs'), price: g('prod-'+i+'-price'), oldPrice: g('prod-'+i+'-oldPrice'),
+        image: g('prod-'+i+'-image')
+      }); i++;
+    }
+    return arr;
+  }
+  if (sec === 'promo') return {
+    title: g('pr-title'), discount: g('pr-discount'), titleSuffix: g('pr-titleSuffix'),
+    note: g('pr-note'), endDate: g('pr-endDate') ? g('pr-endDate') + ':00' : ''
+  };
+  if (sec === 'testimonials') {
+    const arr = [];
+    let i = 0;
+    while (document.getElementById('testi-' + i + '-name') !== null) {
+      arr.push({ name: g('testi-'+i+'-name'), role: g('testi-'+i+'-role'), text: g('testi-'+i+'-text'), avatar: g('testi-'+i+'-avatar') }); i++;
+    }
+    return arr;
+  }
+  return null;
+}
+
+function saveSection(sec) {
+  CONTENT[sec] = collectSection(sec);
+  persistContent();
+}
+
+function saveAll() {
+  ['brand','hero','featuredProduct','features','products','promo','testimonials']
+    .forEach(sec => { CONTENT[sec] = collectSection(sec); });
+  persistContent();
+}
+
+function persistContent() {
+  fetch('/api/content', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(CONTENT)
+  })
+    .then(r => r.json())
+    .then(d => { if (d.ok) toast('✅ Đã lưu thành công!', 'ok'); else toast('❌ Lỗi khi lưu!', 'err'); })
+    .catch(() => toast('❌ Không kết nối được server!', 'err'));
+}
+
+// ──────────────────────────────────────────
+// Image helpers
+// ──────────────────────────────────────────
+function previewImg(inputId, previewId) {
+  const inp = document.getElementById(inputId);
+  const img = document.getElementById(previewId);
+  if (!inp || !img) return;
+  if (inp.value) { img.src = inp.value; img.classList.add('show'); }
+  inp.addEventListener('input', () => {
+    if (inp.value) { img.src = inp.value; img.classList.add('show'); }
+    else img.classList.remove('show');
+  });
+}
+
+function uploadImg(fileInput, targetId, previewId) {
+  const file = fileInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const dataURL = e.target.result;
+    const img = document.getElementById(previewId);
+    if (img) { img.src = dataURL; img.classList.add('show'); }
+    fetch('/api/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename: file.name, data: dataURL })
+    })
+      .then(r => r.json())
+      .then(d => {
+        if (d.ok && d.url) {
+          const inp = document.getElementById(targetId);
+          if (inp) { inp.value = d.url; }
+          toast('📷 Ảnh đã upload thành công!', 'ok');
+        }
+      })
+      .catch(() => {
+        // Still preview the base64
+        const inp = document.getElementById(targetId);
+        if (inp) inp.value = dataURL;
+        toast('📷 Ảnh đã preview (server không phản hồi)', 'ok');
+      });
+  };
+  reader.readAsDataURL(file);
+}
+
+// ──────────────────────────────────────────
+// Toast
+// ──────────────────────────────────────────
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show ' + (type || 'ok');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => { el.className = type || 'ok'; }, 3500);
+}
+
+// ──────────────────────────────────────────
+// Sidebar active highlight
+// ──────────────────────────────────────────
+const sections = document.querySelectorAll('.cms-section');
+const navLinks = document.querySelectorAll('.sidebar-nav a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.dataset.sec === e.target.id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+
+// ──────────────────────────────────────────
+// Helper
+// ──────────────────────────────────────────
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Start
+init();
+</script>
+</body>
+</html>

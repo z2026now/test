@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "logoText": "AquaLux",
+    "phone": "090 123 4567",
+    "phone2": "028 3999 8888",
+    "email": "sales@aqualux.vn",
+    "address": "123 Điện Biên Phủ, Bình Thạnh, TP.HCM",
+    "hours": "Thứ 2 – CN: 8:00 – 21:00",
+    "footerDesc": "AquaLux – Thương hiệu tủ lavabo cao cấp hàng đầu Việt Nam. Chúng tôi mang đến sự sang trọng và bền bỉ cho không gian phòng tắm của bạn."
+  },
+  "hero": {
+    "badge": "✨ Thương Hiệu Uy Tín #1 Việt Nam",
+    "title1": "Tủ Lavabo",
+    "title2": "Sang Trọng & Bền Bỉ",
+    "desc": "Nâng tầm không gian phòng tắm với bộ sưu tập tủ lavabo cao cấp AquaLux. Thiết kế hiện đại, chất liệu bền bỉ, bảo hành 5 năm toàn quốc.",
+    "bgImage": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1600&q=80&auto=format",
+    "stat1Num": "5.000+",
+    "stat1Label": "Khách Hàng Hài Lòng",
+    "stat2Num": "15+",
+    "stat2Label": "Năm Kinh Nghiệm",
+    "stat3Num": "200+",
+    "stat3Label": "Mẫu Thiết Kế"
+  },
+  "featuredProduct": {
+    "name": "AquaLux Premium Oak",
+    "desc": "Tủ lavabo gỗ sồi tự nhiên, mặt đá marble, chống ẩm vượt trội",
+    "price": "4.800.000₫",
+    "oldPrice": "6.200.000₫",
+    "discount": "-22%",
+    "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80&auto=format"
+  },
+  "features": [
+    {
+      "icon": "🛡️",
+      "title": "Bảo Hành 5 Năm",
+      "desc": "Cam kết bảo hành toàn bộ cấu kiện trong 5 năm, hỗ trợ kỹ thuật 24/7 tại nhà."
+    },
+    {
+      "icon": "🔨",
+      "title": "Lắp Đặt Miễn Phí",
+      "desc": "Đội ngũ thợ chuyên nghiệp lắp đặt miễn phí trong vòng 24 giờ sau khi đặt hàng."
+    },
+    {
+      "icon": "🚚",
+      "title": "Giao Toàn Quốc",
+      "desc": "Vận chuyển an toàn đến tận nơi trên toàn quốc, đóng gói đặc biệt chống va đập."
+    },
+    {
+      "icon": "💎",
+      "title": "Chất Liệu Cao Cấp",
+      "desc": "Sử dụng gỗ MDF chống ẩm, acrylic bóng gương và PVC cao cấp nhập khẩu."
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "cat": "wood",
+      "catLabel": "Tủ Gỗ",
+      "name": "AquaLux Premium Oak",
+      "badge": "HOT",
+      "badgeClass": "badge-hot",
+      "specs": "90×50×48cm · Gỗ MDF · Mặt Đá Marble",
+      "price": "4.800.000₫",
+      "oldPrice": "6.200.000₫",
+      "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80&auto=format"
+    },
+    {
+      "id": "p2",
+      "cat": "wood",
+      "catLabel": "Tủ Gỗ",
+      "name": "AquaLux Walnut Series",
+      "badge": "MỚI",
+      "badgeClass": "badge-new",
+      "specs": "80×45×48cm · Gỗ Walnut · Tay Nắm Inox",
+      "price": "5.500.000₫",
+      "oldPrice": "7.000.000₫",
+      "image": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80&auto=format"
+    },
+    {
+      "id": "p3",
+      "cat": "acrylic",
+      "catLabel": "Tủ Acrylic",
+      "name": "AquaLux Crystal White",
+      "badge": "-30%",
+      "badgeClass": "badge-sale",
+      "specs": "100×50×50cm · Acrylic Bóng · Chống Trầy",
+      "price": "3.850.000₫",
+      "oldPrice": "5.500.000₫",
+      "image": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80&auto=format"
+    },
+    {
+      "id": "p4",
+      "cat": "acrylic",
+      "catLabel": "Tủ Acrylic",
+      "name": "AquaLux Mirror Gloss",
+      "badge": "HOT",
+      "badgeClass": "badge-hot",
+      "specs": "85×48×48cm · Acrylic Gương · Đèn LED",
+      "price": "4.200.000₫",
+      "oldPrice": "5.800.000₫",
+      "image": "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600&q=80&auto=format"
+    },
+    {
+      "id": "p5",
+      "cat": "pvc",
+      "catLabel": "Tủ PVC",
+      "name": "AquaLux PVC Slim",
+      "badge": "",
+      "badgeClass": "",
+      "specs": "75×40×45cm · PVC Cao Cấp · Nhẹ & Bền",
+      "price": "2.200.000₫",
+      "oldPrice": "2.900.000₫",
+      "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80&auto=format"
+    },
+    {
+      "id": "p6",
+      "cat": "pvc",
+      "catLabel": "Tủ PVC",
+      "name": "AquaLux PVC Deluxe",
+      "badge": "MỚI",
+      "badgeClass": "badge-new",
+      "specs": "90×45×50cm · PVC Vân Gỗ · Khóa Từ",
+      "price": "2.900.000₫",
+      "oldPrice": "3.800.000₫",
+      "image": "https://images.unsplash.com/photo-1615873968403-89e068629265?w=600&q=80&auto=format"
+    }
+  ],
+  "promo": {
+    "title": "Giảm Đến",
+    "discount": "35%",
+    "titleSuffix": "Cho Đơn Hàng Lắp Đặt Trọn Gói",
+    "note": "Áp dụng đến hết ngày 30/04/2026 – Số lượng có hạn!",
+    "endDate": "2026-04-30T23:59:59"
+  },
+  "testimonials": [
+    {
+      "name": "Nguyễn Thị Lan",
+      "role": "Biệt thự Vinhomes · TP.HCM",
+      "text": "Tủ lavabo AquaLux thực sự vượt kỳ vọng của tôi. Chất lượng gỗ tuyệt vời, lắp đặt nhanh chóng và chuyên nghiệp. Phòng tắm nhà tôi trở nên sang trọng hẳn!",
+      "avatar": "https://i.pravatar.cc/100?img=1"
+    },
+    {
+      "name": "Trần Văn Minh",
+      "role": "Chung cư Masteri · Hà Nội",
+      "text": "Đã mua 3 bộ tủ cho 3 phòng tắm. Mẫu Crystal White đẹp xuất sắc, dễ vệ sinh. Đội ngũ tư vấn nhiệt tình, giao hàng đúng hẹn. Rất hài lòng!",
+      "avatar": "https://i.pravatar.cc/100?img=12"
+    },
+    {
+      "name": "Phạm Thu Hương",
+      "role": "Villa Đà Nẵng",
+      "text": "Sau 2 năm sử dụng, tủ vẫn như mới. Bề mặt acrylic không bị xước hay ố vàng. Dịch vụ hậu mãi xuất sắc. Tôi sẽ giới thiệu cho bạn bè!",
+      "avatar": "https://i.pravatar.cc/100?img=5"
+    }
+  ]
+}

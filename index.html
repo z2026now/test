@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaLux – Tủ Lavabo Cao Cấp | Sang Trọng &amp; Bền Bỉ</title>
+  <meta name="description" content="AquaLux – Thương hiệu tủ lavabo cao cấp hàng đầu Việt Nam. Bảo hành 5 năm, lắp đặt miễn phí, giao toàn quốc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==============================
+     MOBILE MENU
+     ============================== -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#features" onclick="closeMobileMenu()">Tính Năng</a>
+  <a href="#products" onclick="closeMobileMenu()">Sản Phẩm</a>
+  <a href="#why" onclick="closeMobileMenu()">Tại Sao Chọn</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Đánh Giá</a>
+  <a href="#contact" onclick="closeMobileMenu()">Liên Hệ</a>
+  <a href="tel:0901234567" style="color:var(--accent)">📞 090 123 4567</a>
+</div>
+
+<!-- ==============================
+     HEADER
+     ============================== -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">💧</span>
+        <span class="logo-text">Aqua<span>Lux</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#features">Tính Năng</a>
+        <a href="#products">Sản Phẩm</a>
+        <a href="#why">Tại Sao Chọn</a>
+        <a href="#testimonials">Đánh Giá</a>
+        <a href="#contact">Liên Hệ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:0901234567" class="btn-phone" id="nav-phone">📞 090 123 4567</a>
+        <a href="#contact" class="btn-cta">Đặt Hàng Ngay</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==============================
+     HERO
+     ============================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1600&q=80&auto=format')"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge" id="hero-badge">✨ Thương Hiệu Uy Tín #1 Việt Nam</div>
+        <h1>
+          <span id="hero-title1">Tủ Lavabo</span>
+          <em id="hero-title2">Sang Trọng &amp; Bền Bỉ</em>
+        </h1>
+        <p class="hero-desc" id="hero-desc">Nâng tầm không gian phòng tắm với bộ sưu tập tủ lavabo cao cấp AquaLux. Thiết kế hiện đại, chất liệu bền bỉ, bảo hành 5 năm toàn quốc.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">🛒 Xem Sản Phẩm</a>
+          <a href="#contact" class="btn btn-outline">📞 Tư Vấn Miễn Phí</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" id="stat-0-num">5.000+</div>
+            <div class="stat-label" id="stat-0-label">Khách Hàng Hài Lòng</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-1-num">15+</div>
+            <div class="stat-label" id="stat-1-label">Năm Kinh Nghiệm</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-2-num">200+</div>
+            <div class="stat-label" id="stat-2-label">Mẫu Thiết Kế</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img class="hero-card-img" id="fp-img" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80&auto=format" alt="Sản phẩm nổi bật">
+        <div class="hero-card-body">
+          <div class="hero-card-tag">⭐ Sản Phẩm Nổi Bật</div>
+          <div class="hero-card-name" id="fp-name">AquaLux Premium Oak</div>
+          <div class="hero-card-desc" id="fp-desc">Tủ lavabo gỗ sồi tự nhiên, mặt đá marble, chống ẩm vượt trội</div>
+          <div class="hero-card-pricing">
+            <span class="hero-card-price" id="fp-price">4.800.000₫</span>
+            <span class="hero-card-old" id="fp-oldprice">6.200.000₫</span>
+            <span class="hero-card-discount" id="fp-discount">-22%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     MARQUEE
+     ============================== -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>🛡️</span> Bảo Hành 5 Năm</div>
+    <div class="marquee-item"><span>🔨</span> Lắp Đặt Miễn Phí</div>
+    <div class="marquee-item"><span>🚚</span> Giao Toàn Quốc</div>
+    <div class="marquee-item"><span>💎</span> Chất Liệu Cao Cấp</div>
+    <div class="marquee-item"><span>🏆</span> Thương Hiệu Uy Tín</div>
+    <div class="marquee-item"><span>✅</span> Đổi Trả 30 Ngày</div>
+    <div class="marquee-item"><span>📞</span> Hỗ Trợ 24/7</div>
+    <div class="marquee-item"><span>🛡️</span> Bảo Hành 5 Năm</div>
+    <div class="marquee-item"><span>🔨</span> Lắp Đặt Miễn Phí</div>
+    <div class="marquee-item"><span>🚚</span> Giao Toàn Quốc</div>
+    <div class="marquee-item"><span>💎</span> Chất Liệu Cao Cấp</div>
+    <div class="marquee-item"><span>🏆</span> Thương Hiệu Uy Tín</div>
+    <div class="marquee-item"><span>✅</span> Đổi Trả 30 Ngày</div>
+    <div class="marquee-item"><span>📞</span> Hỗ Trợ 24/7</div>
+  </div>
+</div>
+
+<!-- ==============================
+     FEATURES
+     ============================== -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Ưu Điểm Nổi Bật</div>
+      <h2>Tại Sao Chọn <em>AquaLux?</em></h2>
+      <p>Chúng tôi cam kết mang đến sản phẩm và dịch vụ tốt nhất cho không gian phòng tắm của bạn.</p>
+    </div>
+    <div class="features-grid" id="features-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <span class="feat-icon" id="feat-0-icon">🛡️</span>
+        <div class="feat-title" id="feat-0-title">Bảo Hành 5 Năm</div>
+        <p class="feat-desc" id="feat-0-desc">Cam kết bảo hành toàn bộ cấu kiện trong 5 năm, hỗ trợ kỹ thuật 24/7 tại nhà.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <span class="feat-icon" id="feat-1-icon">🔨</span>
+        <div class="feat-title" id="feat-1-title">Lắp Đặt Miễn Phí</div>
+        <p class="feat-desc" id="feat-1-desc">Đội ngũ thợ chuyên nghiệp lắp đặt miễn phí trong vòng 24 giờ sau khi đặt hàng.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <span class="feat-icon" id="feat-2-icon">🚚</span>
+        <div class="feat-title" id="feat-2-title">Giao Toàn Quốc</div>
+        <p class="feat-desc" id="feat-2-desc">Vận chuyển an toàn đến tận nơi trên toàn quốc, đóng gói đặc biệt chống va đập.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-4">
+        <span class="feat-icon" id="feat-3-icon">💎</span>
+        <div class="feat-title" id="feat-3-title">Chất Liệu Cao Cấp</div>
+        <p class="feat-desc" id="feat-3-desc">Sử dụng gỗ MDF chống ẩm, acrylic bóng gương và PVC cao cấp nhập khẩu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     PRODUCTS
+     ============================== -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Bộ Sưu Tập</div>
+      <h2>Sản Phẩm <em>Nổi Bật</em></h2>
+      <p>Khám phá hàng trăm mẫu tủ lavabo cao cấp với thiết kế đa dạng phù hợp mọi không gian.</p>
+    </div>
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="tab-btn active" data-cat="all">Tất Cả</button>
+      <button class="tab-btn" data-cat="wood">Tủ Gỗ</button>
+      <button class="tab-btn" data-cat="acrylic">Tủ Acrylic</button>
+      <button class="tab-btn" data-cat="pvc">Tủ PVC</button>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     WHY US
+     ============================== -->
+<section class="why-section" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="reveal">
+        <img class="why-img" src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80&auto=format" alt="Showroom AquaLux">
+      </div>
+      <div class="why-content reveal reveal-delay-1">
+        <div class="section-tag">Giá Trị Cốt Lõi</div>
+        <h2 style="font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:800;margin-top:12px;margin-bottom:8px;">Lý Do Hàng Nghìn Khách<br>Hàng <em style="color:var(--accent);font-style:normal;">Tin Tưởng Chúng Tôi</em></h2>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div class="why-item-text">
+              <h4>Kinh Nghiệm 15+ Năm</h4>
+              <p>Hơn 15 năm trong ngành nội thất phòng tắm, AquaLux hiểu rõ nhu cầu và thị hiếu của khách hàng Việt Nam.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div class="why-item-text">
+              <h4>Sản Xuất Tại Nhà Máy</h4>
+              <p>Kiểm soát chất lượng 100% tại nhà máy sản xuất, không qua trung gian, giá tốt nhất thị trường.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div class="why-item-text">
+              <h4>Tư Vấn Thiết Kế Miễn Phí</h4>
+              <p>Đội ngũ kiến trúc sư và designer nội thất sẵn sàng tư vấn không gian phù hợp nhất cho bạn.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div class="why-item-text">
+              <h4>Hậu Mãi Tận Tâm</h4>
+              <p>Chính sách bảo hành 5 năm, đổi trả 30 ngày và hỗ trợ kỹ thuật tại nhà không giới hạn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     PROMO BANNER
+     ============================== -->
+<section class="promo-section" id="promo">
+  <div class="container">
+    <div class="promo-badge">🔥 Flash Sale Giới Hạn</div>
+    <h2 class="promo-title">
+      Giảm Đến <em id="promo-disc">35%</em><br>
+      <span id="promo-suffix" style="font-size:0.65em;font-weight:600;color:var(--muted);">Cho Đơn Hàng Lắp Đặt Trọn Gói</span>
+    </h2>
+    <p class="promo-note" id="promo-note">Áp dụng đến hết ngày 30/04/2026 – Số lượng có hạn!</p>
+    <div class="countdown">
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-d">00</span>
+        <div class="cd-label">Ngày</div>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-h">00</span>
+        <div class="cd-label">Giờ</div>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-m">00</span>
+        <div class="cd-label">Phút</div>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-s">00</span>
+        <div class="cd-label">Giây</div>
+      </div>
+    </div>
+    <a href="#contact" class="btn btn-primary" style="font-size:1rem;padding:14px 36px;">🛒 Đặt Hàng Ngay – Nhận Ưu Đãi</a>
+  </div>
+</section>
+
+<!-- ==============================
+     TESTIMONIALS
+     ============================== -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Khách Hàng Nói Gì</div>
+      <h2>Đánh Giá <em>Thực Tế</em></h2>
+      <p>Hơn 5.000 khách hàng hài lòng đã tin tưởng và lựa chọn AquaLux cho ngôi nhà của họ.</p>
+    </div>
+    <div class="testi-grid" id="testi-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     CONTACT
+     ============================== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Liên Hệ</div>
+      <h2>Đặt Hàng &amp; <em>Tư Vấn</em></h2>
+      <p>Liên hệ ngay để được tư vấn miễn phí và nhận báo giá tốt nhất từ AquaLux.</p>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <h3>Thông Tin Liên Hệ</h3>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <label>Địa Chỉ</label>
+              <p id="ct-address">123 Điện Biên Phủ, Bình Thạnh, TP.HCM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <label>Điện Thoại</label>
+              <p id="ct-phones">090 123 4567 – 028 3999 8888</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <label>Email</label>
+              <p id="ct-email">sales@aqualux.vn</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <label>Giờ Làm Việc</label>
+              <p id="ct-hours">Thứ 2 – CN: 8:00 – 21:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-1">
+        <h3>Gửi Yêu Cầu Đặt Hàng</h3>
+        <form id="order-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Họ &amp; Tên *</label>
+              <input type="text" id="f-name" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-group">
+              <label>Điện Thoại *</label>
+              <input type="tel" id="f-phone" placeholder="090 xxx xxxx" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tỉnh / Thành Phố *</label>
+            <select id="f-city" required>
+              <option value="">-- Chọn tỉnh thành --</option>
+              <option>TP. Hồ Chí Minh</option>
+              <option>Hà Nội</option>
+              <option>Đà Nẵng</option>
+              <option>Cần Thơ</option>
+              <option>Bình Dương</option>
+              <option>Đồng Nai</option>
+              <option>Tỉnh/Thành khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sản Phẩm Quan Tâm</label>
+            <select id="f-product">
+              <option value="">-- Chọn sản phẩm --</option>
+              <option>AquaLux Premium Oak</option>
+              <option>AquaLux Walnut Series</option>
+              <option>AquaLux Crystal White</option>
+              <option>AquaLux Mirror Gloss</option>
+              <option>AquaLux PVC Slim</option>
+              <option>AquaLux PVC Deluxe</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ghi Chú</label>
+            <textarea id="f-note" placeholder="Yêu cầu đặc biệt, kích thước cần thiết..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">📩 Gửi Yêu Cầu Ngay</button>
+        </form>
+        <div class="form-success" id="form-success">
+          <div class="form-success-icon">🎉</div>
+          <h4>Cảm Ơn Bạn!</h4>
+          <p>Yêu cầu của bạn đã được gửi thành công.<br>Chúng tôi sẽ liên hệ lại trong vòng <strong>30 phút</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     FOOTER
+     ============================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">💧</span>
+          <span class="logo-text">Aqua<span>Lux</span></span>
+        </div>
+        <p class="footer-desc" id="footer-desc">AquaLux – Thương hiệu tủ lavabo cao cấp hàng đầu Việt Nam. Chúng tôi mang đến sự sang trọng và bền bỉ cho không gian phòng tắm của bạn.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="Zalo">💬</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sản Phẩm</h4>
+        <ul>
+          <li><a href="#products">Tủ Gỗ Cao Cấp</a></li>
+          <li><a href="#products">Tủ Acrylic Bóng</a></li>
+          <li><a href="#products">Tủ PVC Bền Bỉ</a></li>
+          <li><a href="#products">Combo Phòng Tắm</a></li>
+          <li><a href="#products">Phụ Kiện Đi Kèm</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ Trợ</h4>
+        <ul>
+          <li><a href="#contact">Đặt Hàng</a></li>
+          <li><a href="#contact">Tư Vấn Thiết Kế</a></li>
+          <li><a href="#">Chính Sách Bảo Hành</a></li>
+          <li><a href="#">Hướng Dẫn Đo Đạc</a></li>
+          <li><a href="#">Câu Hỏi Thường Gặp</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Nhận Ưu Đãi</h4>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">Đăng ký nhận thông báo khuyến mãi và mẫu thiết kế mới nhất.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault()">
+          <input type="email" placeholder="Email của bạn..." aria-label="Email">
+          <button type="submit">→</button>
+        </form>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:10px;">📍 123 Điện Biên Phủ, Bình Thạnh, TP.HCM</p>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:4px;">📞 090 123 4567</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <a href="#">AquaLux</a>. Tất cả quyền được bảo lưu.</p>
+      <p><a href="#">Chính Sách Bảo Mật</a> · <a href="#">Điều Khoản Sử Dụng</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Float Buttons -->
+<a href="tel:0901234567" class="float-phone">📞 090 123 4567</a>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Lên đầu trang">↑</button>
+
+<!-- ==============================
+     SCRIPTS
+     ============================== -->
+<script>
+// ---------- Sticky header ----------
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ---------- Hamburger ----------
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', closeMobileMenu);
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ---------- Reveal on scroll ----------
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ---------- Countdown ----------
+window._countdownTarget = new Date('2026-04-30T23:59:59');
+function updateCountdown() {
+  const diff = window._countdownTarget - Date.now();
+  if (diff <= 0) { ['cd-d','cd-h','cd-m','cd-s'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '00'; }); return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const fmt = n => String(n).padStart(2, '0');
+  ['cd-d','cd-h','cd-m','cd-s'].forEach((id, i) => {
+    const el = document.getElementById(id); if (el) el.textContent = fmt([d,h,m,s][i]);
+  });
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ---------- Product filter ----------
+let allProducts = [];
+function renderProducts(arr, cat) {
+  const grid = document.getElementById('products-grid');
+  if (!grid) return;
+  const filtered = cat === 'all' ? arr : arr.filter(p => p.cat === cat);
+  grid.innerHTML = filtered.map(p => `
+    <div class="prod-card reveal">
+      <div class="prod-card-img-wrap">
+        <img class="prod-card-img" src="${p.image}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<span class="prod-badge ${p.badgeClass}">${p.badge}</span>` : ''}
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">${p.catLabel}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-specs">
+          ${p.specs.split('·').map(s => `<span class="spec-tag">${s.trim()}</span>`).join('')}
+        </div>
+        <div class="prod-pricing">
+          <span class="prod-price">${p.price}</span>
+          ${p.oldPrice ? `<span class="prod-old">${p.oldPrice}</span>` : ''}
+        </div>
+        <button class="btn-cart" onclick="handleOrder('${p.name}')">🛒 Đặt Hàng Ngay</button>
+      </div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}
+
+document.getElementById('filter-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(allProducts, btn.dataset.cat);
+});
+
+// ---------- Handle order ----------
+function handleOrder(name) {
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    const sel = document.getElementById('f-product');
+    if (sel) {
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === name) { sel.selectedIndex = i; break; }
+      }
+    }
+  }, 600);
+}
+
+// ---------- Form submit ----------
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('order-form').style.display = 'none';
+  document.getElementById('form-success').classList.add('show');
+}
+
+// ---------- Render testimonials ----------
+function renderTestimonials(arr) {
+  const grid = document.getElementById('testi-grid');
+  if (!grid) return;
+  grid.innerHTML = arr.map(t => `
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"${t.text}"</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="${t.avatar}" alt="${t.name}">
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-role">${t.role}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}
+
+// ---------- Content Loader ----------
+(function loadContent() {
+  fetch('/content.json?_=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+      const setAttr = (id, attr, val) => { const el = document.getElementById(id); if (el && val) el.setAttribute(attr, val); };
+
+      // Brand
+      if (data.brand) {
+        set('footer-desc', data.brand.footerDesc);
+        set('ct-address', data.brand.address);
+        set('ct-email', data.brand.email);
+        set('ct-hours', data.brand.hours);
+        if (data.brand.phone || data.brand.phone2) {
+          set('ct-phones', [data.brand.phone, data.brand.phone2].filter(Boolean).join(' – '));
+          const navPhone = document.getElementById('nav-phone');
+          if (navPhone && data.brand.phone) { navPhone.textContent = '📞 ' + data.brand.phone; navPhone.href = 'tel:' + data.brand.phone.replace(/\s/g, ''); }
+        }
+      }
+
+      // Hero
+      if (data.hero) {
+        set('hero-badge', data.hero.badge);
+        set('hero-title1', data.hero.title1);
+        set('hero-title2', data.hero.title2);
+        set('hero-desc', data.hero.desc);
+        if (data.hero.bgImage) { const bg = document.getElementById('hero-bg'); if (bg) bg.style.backgroundImage = "url('" + data.hero.bgImage + "')"; }
+        set('stat-0-num', data.hero.stat1Num); set('stat-0-label', data.hero.stat1Label);
+        set('stat-1-num', data.hero.stat2Num); set('stat-1-label', data.hero.stat2Label);
+        set('stat-2-num', data.hero.stat3Num); set('stat-2-label', data.hero.stat3Label);
+      }
+
+      // Featured product
+      if (data.featuredProduct) {
+        const fp = data.featuredProduct;
+        set('fp-name', fp.name); set('fp-desc', fp.desc);
+        set('fp-price', fp.price); set('fp-oldprice', fp.oldPrice); set('fp-discount', fp.discount);
+        setAttr('fp-img', 'src', fp.image);
+      }
+
+      // Features
+      if (data.features) {
+        data.features.forEach((f, i) => {
+          set('feat-' + i + '-icon', f.icon);
+          set('feat-' + i + '-title', f.title);
+          set('feat-' + i + '-desc', f.desc);
+        });
+      }
+
+      // Products
+      if (data.products) {
+        allProducts = data.products;
+        // Update select options
+        const sel = document.getElementById('f-product');
+        if (sel) {
+          sel.innerHTML = '<option value="">-- Chọn sản phẩm --</option>' +
+            data.products.map(p => `<option>${p.name}</option>`).join('');
+        }
+        renderProducts(allProducts, 'all');
+      }
+
+      // Promo
+      if (data.promo) {
+        set('promo-disc', data.promo.discount);
+        set('promo-note', data.promo.note);
+        const suffix = document.getElementById('promo-suffix'); if (suffix) suffix.textContent = data.promo.titleSuffix;
+        if (data.promo.endDate) { window._countdownTarget = new Date(data.promo.endDate); updateCountdown(); }
+      }
+
+      // Testimonials
+      if (data.testimonials) renderTestimonials(data.testimonials);
+    })
+    .catch(() => {
+      // Fail silently – use default DOM content
+      const defaultProducts = [
+        {id:'p1',cat:'wood',catLabel:'Tủ Gỗ',name:'AquaLux Premium Oak',badge:'HOT',badgeClass:'badge-hot',specs:'90×50×48cm · Gỗ MDF · Mặt Đá Marble',price:'4.800.000₫',oldPrice:'6.200.000₫',image:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80&auto=format'},
+        {id:'p2',cat:'wood',catLabel:'Tủ Gỗ',name:'AquaLux Walnut Series',badge:'MỚI',badgeClass:'badge-new',specs:'80×45×48cm · Gỗ Walnut · Tay Nắm Inox',price:'5.500.000₫',oldPrice:'7.000.000₫',image:'https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80&auto=format'},
+        {id:'p3',cat:'acrylic',catLabel:'Tủ Acrylic',name:'AquaLux Crystal White',badge:'-30%',badgeClass:'badge-sale',specs:'100×50×50cm · Acrylic Bóng · Chống Trầy',price:'3.850.000₫',oldPrice:'5.500.000₫',image:'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80&auto=format'},
+        {id:'p4',cat:'acrylic',catLabel:'Tủ Acrylic',name:'AquaLux Mirror Gloss',badge:'HOT',badgeClass:'badge-hot',specs:'85×48×48cm · Acrylic Gương · Đèn LED',price:'4.200.000₫',oldPrice:'5.800.000₫',image:'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600&q=80&auto=format'},
+        {id:'p5',cat:'pvc',catLabel:'Tủ PVC',name:'AquaLux PVC Slim',badge:'',badgeClass:'',specs:'75×40×45cm · PVC Cao Cấp · Nhẹ &amp; Bền',price:'2.200.000₫',oldPrice:'2.900.000₫',image:'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80&auto=format'},
+        {id:'p6',cat:'pvc',catLabel:'Tủ PVC',name:'AquaLux PVC Deluxe',badge:'MỚI',badgeClass:'badge-new',specs:'90×45×50cm · PVC Vân Gỗ · Khóa Từ',price:'2.900.000₫',oldPrice:'3.800.000₫',image:'https://images.unsplash.com/photo-1615873968403-89e068629265?w=600&q=80&auto=format'}
+      ];
+      allProducts = defaultProducts;
+      renderProducts(allProducts, 'all');
+      renderTestimonials([
+        {name:'Nguyễn Thị Lan',role:'Biệt thự Vinhomes · TP.HCM',text:'Tủ lavabo AquaLux thực sự vượt kỳ vọng. Chất lượng tuyệt vời, lắp đặt nhanh và chuyên nghiệp!',avatar:'https://i.pravatar.cc/100?img=1'},
+        {name:'Trần Văn Minh',role:'Chung cư Masteri · Hà Nội',text:'Đã mua 3 bộ tủ cho 3 phòng tắm. Mẫu Crystal White đẹp xuất sắc, dễ vệ sinh. Rất hài lòng!',avatar:'https://i.pravatar.cc/100?img=12'},
+        {name:'Phạm Thu Hương',role:'Villa Đà Nẵng',text:'Sau 2 năm sử dụng, tủ vẫn như mới. Dịch vụ hậu mãi xuất sắc. Tôi sẽ giới thiệu cho bạn bè!',avatar:'https://i.pravatar.cc/100?img=5'}
+      ]);
+    });
+})();
+</script>
+</body>
+</html>
